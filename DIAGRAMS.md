@@ -6,57 +6,57 @@ This flowchart shows the complete user journey and system workflow for both cust
 
 ```mermaid
 graph TD
-    A[Customer Visits Website] --> B{User Type?}
-    B -->|New Customer| C[Customer Portal]
-    B -->|Admin/Staff| D[Login Page]
-    
-    C --> E[Select Date & Time]
-    E --> F[Enter Party Size]
-    F --> G[Check Table Availability]
-    G --> H{Tables Available?}
-    H -->|Yes| I[Display Available Tables]
-    H -->|No| J[Show No Tables Message]
-    
-    I --> K[Auto-Select Best Table]
-    K --> L[Enter Customer Details]
-    L --> M[Submit Reservation]
-    M --> N[Create Customer Record]
-    N --> O[Create Reservation Record]
-    O --> P[Show Confirmation]
-    
-    D --> Q[Enter Credentials]
-    Q --> R{Valid Login?}
-    R -->|No| S[Show Error Message]
-    R -->|Yes| T[Admin Dashboard]
-    
+    A["Customer Visits Website"] --> B{"User Type?"}
+    B -->|"New Customer"| C["Customer Portal"]
+    B -->|"Admin/Staff"| D["Login Page"]
+
+    C --> E["Select Date & Time"]
+    E --> F["Enter Party Size"]
+    F --> G["Check Table Availability"]
+    G --> H{"Tables Available?"}
+    H -->|"Yes"| I["Display Available Tables"]
+    H -->|"No"| J["Show No Tables Message"]
+
+    I --> K["Auto-Select Best Table"]
+    K --> L["Enter Customer Details"]
+    L --> M["Submit Reservation"]
+    M --> N["Create Customer Record"]
+    N --> O["Create Reservation Record"]
+    O --> P["Show Confirmation"]
+
+    D --> Q["Enter Credentials"]
+    Q --> R{"Valid Login?"}
+    R -->|"No"| S["Show Error Message"]
+    R -->|"Yes"| T["Admin Dashboard"]
+
     S --> Q
+
+    T --> U["View Today Reservations"]
+    T --> V["Manage All Reservations"]
+    T --> W["Manage Tables"]
+    T --> X["View Statistics"]
+
+    U --> Y{"Action Required?"}
+    Y -->|"Confirm"| Z["Update Status to Confirmed"]
+    Y -->|"Cancel"| AA["Update Status to Cancelled"]
+    Y -->|"Search"| BB["Filter Reservations"]
     
-    T --> U[View Today Reservations]
-    T --> V[Manage All Reservations]
-    T --> W[Manage Tables]
-    T --> X[View Statistics]
+    V --> CC["View All Reservations"]
+    CC --> DD["Search by Name Phone"]
+    CC --> EE["Bulk Operations"]
     
-    U --> Y{Action Required?}
-    Y -->|Confirm| Z[Update Status to Confirmed]
-    Y -->|Cancel| AA[Update Status to Cancelled]
-    Y -->|Search| BB[Filter Reservations]
+    W --> FF["Add New Table"]
+    W --> GG["Update Table Status"]
+    W --> HH["Modify Table Capacity"]
     
-    V --> CC[View All Reservations]
-    CC --> DD[Search by Name Phone]
-    CC --> EE[Bulk Operations]
+    X --> II["Occupancy Rate"]
+    X --> JJ["Revenue Statistics"]
+    X --> KK["Customer Analytics"]
     
-    W --> FF[Add New Table]
-    W --> GG[Update Table Status]
-    W --> HH[Modify Table Capacity]
+    Z --> LL["Send Confirmation"]
+    AA --> MM["Send Cancellation Notice"]
     
-    X --> II[Occupancy Rate]
-    X --> JJ[Revenue Statistics]
-    X --> KK[Customer Analytics]
-    
-    Z --> LL[Send Confirmation]
-    AA --> MM[Send Cancellation Notice]
-    
-    LL --> NN[Update Dashboard]
+    LL --> NN["Update Dashboard"]
     MM --> NN
     BB --> NN
     
@@ -129,38 +129,38 @@ This diagram illustrates the overall system architecture and component relations
 ```mermaid
 graph TB
     subgraph "Frontend Layer"
-        A[Customer Portal<br/>HTML/CSS/JS]
-        B[Admin Dashboard<br/>HTML/CSS/JS]
-        C[Mobile Interface<br/>Responsive Design]
+        A["Customer Portal<br/>HTML/CSS/JS"]
+        B["Admin Dashboard<br/>HTML/CSS/JS"]
+        C["Mobile Interface<br/>Responsive Design"]
     end
     
     subgraph "Application Layer"
-        D[Flask Web Framework]
-        E[Authentication<br/>Flask-Login]
-        F[ORM Layer<br/>SQLAlchemy]
-        G[API Endpoints<br/>RESTful Services]
+        D["Flask Web Framework"]
+        E["Authentication<br/>Flask-Login"]
+        F["ORM Layer<br/>SQLAlchemy"]
+        G["API Endpoints<br/>RESTful Services"]
     end
     
     subgraph "Business Logic"
-        H[Reservation Manager]
-        I[Table Assignment Logic]
-        J[Customer Management]
-        K[User Authentication]
-        L[Notification System]
+        H["Reservation Manager"]
+        I["Table Assignment Logic"]
+        J["Customer Management"]
+        K["User Authentication"]
+        L["Notification System"]
     end
     
     subgraph "Database Layer"
-        M[(MySQL Database)]
-        N[Customers Table]
-        O[Tables Table]
-        P[Reservations Table]
-        Q[Users Table]
+        M[("MySQL Database")]
+        N["Customers Table"]
+        O["Tables Table"]
+        P["Reservations Table"]
+        Q["Users Table"]
     end
     
     subgraph "External Services"
-        R[Cloud Hosting<br/>Railway/Render]
-        S[Domain/DNS<br/>Cloudflare]
-        T[Version Control<br/>GitHub]
+        R["Cloud Hosting<br/>Railway/Render"]
+        S["Domain/DNS<br/>Cloudflare"]
+        T["Version Control<br/>GitHub"]
     end
     
     A --> D
@@ -197,48 +197,3 @@ graph TB
     style M fill:#e8f5e8
     style R fill:#fff9c4
 ```
-
-## Diagram Explanations
-
-### Application Flow Chart
-- **Blue**: Entry points and user interactions
-- **Purple**: Customer-facing processes
-- **Orange**: Administrative processes
-- **Green**: Success states and dashboard
-- **Yellow**: System updates and notifications
-
-### ERD Relationships
-- **One-to-Many**: One customer can have many reservations
-- **One-to-Many**: One table can have many reservations
-- **One-to-Many**: One user can manage many reservations
-- **Constraints**: Unique constraints on phone, email, username
-- **Keys**: Primary keys (PK), Foreign keys (FK), Unique keys (UK)
-
-### System Architecture
-- **Frontend Layer**: User interface components
-- **Application Layer**: Core Flask framework and services
-- **Business Logic**: Application-specific business rules
-- **Database Layer**: Data persistence and management
-- **External Services**: Deployment and hosting infrastructure
-
-## Technical Specifications
-
-### Database Constraints
-- **Primary Keys**: Auto-increment integers for all tables
-- **Foreign Keys**: Referential integrity between related tables
-- **Unique Constraints**: Prevent duplicate customers and table assignments
-- **Check Constraints**: Ensure positive values for capacity and party size
-- **Indexes**: Optimized for common query patterns
-
-### API Endpoints
-- **GET /api/tables/available**: Check table availability
-- **POST /api/reservations**: Create new reservation
-- **PUT /api/reservations/{id}/confirm**: Confirm reservation
-- **PUT /api/reservations/{id}/cancel**: Cancel reservation
-- **GET /api/stats**: System statistics
-
-### Security Features
-- **Authentication**: Flask-Login session management
-- **Authorization**: Role-based access control
-- **Data Protection**: Input validation and sanitization
-- **SQL Injection Prevention**: ORM parameterized queries
