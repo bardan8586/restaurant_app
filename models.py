@@ -216,9 +216,10 @@ class Reservation(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     # Constraints
+    # Availability is enforced in find_available_tables / create_reservation so a
+    # cancelled booking can be replaced at the same table, date, and time.
     __table_args__ = (
         db.CheckConstraint('party_size > 0', name='check_party_size_positive'),
-        db.UniqueConstraint('table_id', 'reservation_date', 'reservation_time', name='unique_table_datetime'),
     )
     
     def __repr__(self):
@@ -309,6 +310,56 @@ def find_available_tables(reservation_date, reservation_time, party_size):
     
     return available_tables
 
+SAMPLE_TABLES = (
+    (1, 2, 'available', 'Window Side'),
+    (2, 4, 'available', 'Center'),
+    (3, 6, 'available', 'Private Corner'),
+    (4, 4, 'available', 'Garden View'),
+    (5, 8, 'available', 'Large Group Area'),
+    (6, 2, 'available', 'Bar Area'),
+    (7, 4, 'maintenance', 'Center'),
+    (8, 6, 'available', 'VIP Section'),
+)
+
+
+def init_db():
+    """Create tables and seed demo data needed for booking and admin flows."""
+    db.create_all()
+    seed_demo_data()
+
+
+def seed_demo_data():
+    """Insert default tables and the admin user when the database is empty."""
+    if Table.query.count() == 0:
+        for table_number, capacity, status, location in SAMPLE_TABLES:
+            db.session.add(Table(
+                table_number=table_number,
+                capacity=capacity,
+                status=status,
+                location=location
+            ))
+
+    admin_user = User.query.filter_by(username='admin').first()
+    if not admin_user:
+        admin_user = User(
+            username='admin',
+            role='admin',
+            email='admin@restaurant.com'
+        )
+        admin_user.password_hash = 'simple'
+        db.session.add(admin_user)
+
+    db.session.commit()
+
+
+def _normalized_email(email):
+    """Treat blank emails as missing so optional email stays unique-safe."""
+    if email is None:
+        return None
+    email = str(email).strip()
+    return email or None
+
+
 def create_customer(first_name, last_name, phone, email=None):
     """
     Create a new customer
@@ -323,6 +374,8 @@ def create_customer(first_name, last_name, phone, email=None):
         Customer: Created customer object or None if error
     """
     try:
+        email = _normalized_email(email)
+
         # Check if customer with this phone already exists
         existing_customer = Customer.query.filter_by(phone=phone).first()
         if existing_customer:

@@ -1,7 +1,6 @@
 -- Restaurant Reservation System Database Schema
 -- MIT400 Assessment 2 - Database Design
--- Author: [Your Name]
--- Date: [Current Date]
+-- Author: Bardan Karki
 
 -- Create the database
 CREATE DATABASE IF NOT EXISTS restaurant_reservation_db;

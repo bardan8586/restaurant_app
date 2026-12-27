@@ -43,8 +43,10 @@
                     </div>
                     <div style="text-align: right;">
                         <span class="status-badge status-{{ reservation.status }}">{{ reservation.status.title() }}</span><br><br>
-                        {% if reservation.can_be_modified() %}
+                        {% if reservation.status == 'pending' %}
                             <button class="btn btn-success btn-small" onclick="confirmReservation({{ reservation.reservation_id }})">Confirm</button>
+                        {% endif %}
+                        {% if reservation.can_be_cancelled() %}
                             <button class="btn btn-danger btn-small" onclick="cancelReservation({{ reservation.reservation_id }})">Cancel</button>
                         {% endif %}
                     </div>

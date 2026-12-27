@@ -148,7 +148,9 @@ Start the Flask development server:
 python app.py
 ```
 
-The application will be available at: http://localhost:5000
+The application will be available at: http://localhost:5001
+
+If MySQL is not running, the app falls back to a local SQLite database and seeds the sample tables automatically.
 
 ## 🔐 Default Login Credentials
 
@@ -336,7 +338,5 @@ This project is created for educational purposes as part of MIT400 Assessment 2.
 
 ---
 
-**Author**: [Your Name]  
-**Student ID**: [Your Student ID]  
-**Date**: [Current Date]  
+**Author**: Bardan Karki  
 **Unit**: MIT400 - Principles of Programming & Database Management Systems
