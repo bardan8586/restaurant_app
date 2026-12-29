@@ -8,6 +8,6 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 echo "🗄️ Setting up database..."
-python setup_database.py || echo "⚠️ Database setup failed, continuing with app startup..."
+python setup_database.py || echo "MySQL setup skipped. The app will create and seed SQLite tables on startup."
 
 echo "✅ Build completed successfully!"

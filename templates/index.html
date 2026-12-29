@@ -10,7 +10,7 @@
         border: 1px solid #ddd;
         border-radius: 5px;
         padding: 10px;
-        font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', system-ui, sans-serif;
+        font-family: inherit;
         font-size: 14px;
         cursor: pointer;
         transition: border-color 0.3s ease;
@@ -40,7 +40,7 @@
 
     /* Better flag display */
     #countryCode option {
-        font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', system-ui, sans-serif;
+        font-family: inherit;
         padding: 5px;
     }
 </style>
@@ -74,7 +74,7 @@
             <div class="form-group">
                 <label for="customerPhone">Phone *</label>
                 <div style="display: flex; gap: 5px;">
-                    <select id="countryCode" name="country_code" style="width: 140px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+                    <select id="countryCode" name="country_code" style="width: 170px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
                         <option value="+61" selected>🇦🇺 +61 (AU)</option>
                         <option value="+1">🇨🇦 +1 (CA)</option>
                         <option value="+44">🇬🇧 +44 (UK)</option>
@@ -156,8 +156,6 @@
             
             <button type="submit" class="btn btn-primary" id="submitBtn">Check Availability & Book</button>
             
-            <!-- Debug info container -->
-            <div id="debugInfo"></div>
         </form>
     </div>
     
@@ -176,14 +174,22 @@
 {% block scripts %}
 <script>
 $(document).ready(function() {
+    function toLocalDateString(value) {
+        return [
+            value.getFullYear(),
+            String(value.getMonth() + 1).padStart(2, '0'),
+            String(value.getDate()).padStart(2, '0')
+        ].join('-');
+    }
+
     // Set minimum date to today
-    const today = new Date().toISOString().split('T')[0];
-    $('#reservationDate').attr('min', today);
+    const today = new Date();
+    $('#reservationDate').attr('min', toLocalDateString(today));
     
     // Set maximum date to 30 days from now
     const maxDate = new Date();
     maxDate.setDate(maxDate.getDate() + 30);
-    $('#reservationDate').attr('max', maxDate.toISOString().split('T')[0]);
+    $('#reservationDate').attr('max', toLocalDateString(maxDate));
     
     // Real-time system status
     checkSystemStatus();
@@ -213,22 +219,6 @@ $(document).ready(function() {
             party_size: parseInt($('#partySize').val()),
             special_requests: $('#specialRequests').val()
         };
-        
-        // Debug: Log the phone number being sent
-        console.log('Phone number being sent:', formData.phone);
-        console.log('Country code selected:', $('#countryCode').val());
-        console.log('Phone number entered:', $('#customerPhone').val());
-        console.log('Full phone combination:', $('#countryCode').val() + ' ' + $('#customerPhone').val());
-        
-        // Show debug info on page
-        $('#debugInfo').html(`
-            <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; font-size: 12px;">
-                <strong>Debug Info:</strong><br>
-                Country Code: ${$('#countryCode').val()}<br>
-                Phone: ${$('#customerPhone').val()}<br>
-                Combined: ${$('#countryCode').val() + ' ' + $('#customerPhone').val()}
-            </div>
-        `);
         
         // Validate required fields
         if (!formData.first_name || !formData.last_name || !formData.phone || 
@@ -384,15 +374,22 @@ function validateForm() {
         return false;
     }
     
-    // Debug: Log phone validation
-    console.log('Phone validation passed:', phone);
-    
-    const date = new Date($('#reservationDate').val());
+    const selectedDate = $('#reservationDate').val();
     const today = new Date();
+    const todayStr = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+    ].join('-');
     const maxDate = new Date();
     maxDate.setDate(today.getDate() + 30);
-    
-    if (date < today || date > maxDate) {
+    const maxDateStr = [
+        maxDate.getFullYear(),
+        String(maxDate.getMonth() + 1).padStart(2, '0'),
+        String(maxDate.getDate()).padStart(2, '0')
+    ].join('-');
+
+    if (selectedDate < todayStr || selectedDate > maxDateStr) {
         showMessage('Please select a date within the next 30 days', 'error');
         return false;
     }

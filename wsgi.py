@@ -6,7 +6,7 @@ WSGI entry point for production deployment
 import os
 from app import create_app
 
-# Create the Flask application
+# Create the Flask application (create_app initializes and seeds the database)
 app = create_app('production')
 
 if __name__ == "__main__":

@@ -6,8 +6,7 @@ This is the main Flask application for the restaurant reservation system.
 It provides a web interface for customers to make reservations and for
 administrators to manage the system.
 
-Author: 
-Date: [Current Date]
+Author: Bardan Karki
 """
 
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session
@@ -15,7 +14,7 @@ from flask_login import LoginManager, login_user, logout_user, login_required, c
 from datetime import datetime, date, time, timedelta
 import os
 from config import config
-from models import db, Customer, Table, Reservation, User, find_available_tables, create_customer, create_reservation
+from models import db, Customer, Table, Reservation, User, find_available_tables, create_customer, create_reservation, init_db
 
 def create_app(config_name=None):
     """
@@ -48,6 +47,10 @@ def create_app(config_name=None):
     
     # Register blueprints and routes
     register_routes(app)
+
+    # Create tables and seed demo data for both `python app.py` and WSGI hosts
+    with app.app_context():
+        init_db()
     
     return app
 
@@ -178,7 +181,7 @@ def register_routes(app):
                 first_name=data['first_name'],
                 last_name=data['last_name'],
                 phone=data['phone'],
-                email=data.get('email')
+                email=data.get('email') or None
             )
             
             if not customer:
@@ -578,10 +581,7 @@ app = create_app()
 
 if __name__ == '__main__':
     with app.app_context():
-        # Create database tables if they don't exist
-        db.create_all()
-        
-        # Simple admin user setup - no password hashing needed
+        init_db()
         print("Admin Login: username=admin, password=admin123")
     
     # Run the application
